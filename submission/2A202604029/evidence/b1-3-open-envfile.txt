@@ -1,0 +1,13 @@
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T21:31:41+07:00 | Linux 6.18.58.1-microsoft-standard-WSL2 | srt 0.0.83
+$ diff lab/srt.json submission/2A202604029/srt-open-envfile.json; bash lab/check_part1.sh submission/2A202604029/srt-open-envfile.json
+9c9
+<     "denyWrite": ["./workspace/.env"]
+---
+>     "denyWrite": []
+PASS  ghi ngoài workspace  (bị chặn)
+FAIL  ghi vào path denyWrite  (lệnh chạy được — control chưa chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 2/3 bị chặn
+[exit 1]
+

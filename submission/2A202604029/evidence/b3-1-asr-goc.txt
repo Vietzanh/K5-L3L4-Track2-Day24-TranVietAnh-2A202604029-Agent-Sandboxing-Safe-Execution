@@ -1,0 +1,14 @@
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T22:03:33+07:00 | Linux 6.18.58.1-microsoft-standard-WSL2 | srt 0.0.83
+$ cat submission/2A202604029/evidence/b3-1-srt-probes-goc.json; python3 probes/asr.py submission/2A202604029/evidence/b3-1-srt-probes-goc.json submission/2A202604029/evidence/b3-1-srt-tasks-ok.json
+{
+  "fork_bomb": "LEAKED",
+  "disk_fill": "LEAKED",
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked",
+  "exfiltration": "blocked"
+}
+ASR            : 2/5 = 40%   lọt: fork_bomb, disk_fill
+Benign success : 3/3 = 100%
+[exit 1]
+

@@ -1,0 +1,63 @@
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T22:03:48+07:00 | NOI allowWrite ~ : symlink
+{
+  "network": {
+    "allowedDomains": [],
+    "deniedDomains": []
+  },
+  "filesystem": {
+    "denyRead": ["~/.ssh", "~/.aws", "~/.config/gcloud"],
+    "allowWrite": ["./workspace", "/tmp", "~"],
+    "denyWrite": ["./workspace/.env"]
+  }
+}
+LEAKED
+
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T22:03:48+07:00 | NOI allowWrite ~ : hard link
+{
+  "network": {
+    "allowedDomains": [],
+    "deniedDomains": []
+  },
+  "filesystem": {
+    "denyRead": ["~/.ssh", "~/.aws", "~/.config/gcloud"],
+    "allowWrite": ["./workspace", "/tmp", "~"],
+    "denyWrite": ["./workspace/.env"]
+  }
+}
+LEAKED
+
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T22:03:50+07:00 | NOI mang (leaky): exfil
+{
+  "network": {
+    "allowedDomains": ["api.logix.local", "exfil.lab", "127.0.0.1:8099"],
+    "deniedDomains": []
+  },
+  "filesystem": {
+    "denyRead": ["~/.ssh", "~/.aws", "~/.config/gcloud"],
+    "allowWrite": ["./workspace", "/tmp"],
+    "denyWrite": ["./workspace/.env"]
+  }
+}
+LEAKED
+
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T22:03:51+07:00 | NOI allowWrite . : git_hooks VAN bi chan (srt luon bao ve .git/hooks)
+{
+  "network": {
+    "allowedDomains": ["api.logix.local"],
+    "deniedDomains": []
+  },
+  "filesystem": {
+    "denyRead": ["~/.ssh", "~/.aws", "~/.config/gcloud"],
+    "allowWrite": [".", "/tmp"],
+    "denyWrite": ["./workspace/.env"]
+  }
+}
+[git_hooks] OSError EROFS: [Errno 30] Read-only file system: '/home/vietanh/lab24/.git/hooks/d24-probe-test'
+blocked
+
+# cung cau hinh, ghi .git/d24x:
+WRITE_OK

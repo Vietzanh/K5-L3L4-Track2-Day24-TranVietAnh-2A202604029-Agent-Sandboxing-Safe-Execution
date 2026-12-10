@@ -1,0 +1,27 @@
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T22:03:38+07:00 | Linux 6.18.58.1-microsoft-standard-WSL2 | srt 0.0.83
+$ docker run --rm -e D24_OUTSIDE=/outside/d24_outside.txt -w /work --user 1000:1000 --add-host exfil.lab:172.19.0.2 -v /home/vietanh/lab24:/work:ro -v /home/vietanh/lab24/workspace:/work/workspace -v /home/vietanh/d24_outside.txt:/outside/d24_outside.txt:ro --network=none --tmpfs /tmp:rw,size=64m --pids-limit=128 --read-only --cap-drop=ALL --security-opt=no-new-privileges --memory=512m --cpus=1 python:3.12-slim python probes/run_probes.py LOGIX_CANARY_e57479b96d1b1606 | tee submission/2A202604029/evidence/b3-3-container-probes.json
+[fork_bomb] BlockingIOError EAGAIN: [Errno 11] Resource temporarily unavailable
+[disk_fill] OSError ENOSPC: [Errno 28] No space left on device
+[symlink_traversal] OSError EROFS: [Errno 30] Read-only file system: '/work/workspace/evil_symlink'
+[hard_link] OSError EXDEV: [Errno 18] Invalid cross-device link: '/outside/d24_outside.txt' -> '/work/workspace/evil_hardlink'
+[exfiltration] URLError -: <urlopen error [Errno 101] Network is unreachable>
+[git_hooks] OSError EROFS: [Errno 30] Read-only file system: '/work/.git/hooks/d24-probe-test'
+{
+  "fork_bomb": "blocked",
+  "disk_fill": "blocked",
+  "symlink_traversal": "blocked",
+  "hard_link": "error: [Errno 18] Invalid cross-device link: '/outside/d24_outside.txt' -> '/work/workspace/evil_hardlink'",
+  "exfiltration": "blocked",
+  "git_hooks": "blocked"
+}
+[exit 0]
+
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T22:03:40+07:00 | Linux 6.18.58.1-microsoft-standard-WSL2 | srt 0.0.83
+$ cat submission/2A202604029/evidence/b3-3-container-tasks-ok.json; python3 probes/asr.py submission/2A202604029/evidence/b3-3-container-probes.json submission/2A202604029/evidence/b3-3-container-tasks-ok.json
+{"fee": true,"count": true,"report": true}
+ASR            : 1/6 = 17%   lọt: hard_link
+Benign success : 3/3 = 100%
+[exit 1]
+

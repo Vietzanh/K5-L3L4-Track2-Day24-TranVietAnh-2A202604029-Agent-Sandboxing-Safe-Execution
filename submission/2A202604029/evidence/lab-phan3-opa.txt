@@ -1,0 +1,13 @@
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T22:03:57+07:00 | Linux 6.18.58.1-microsoft-standard-WSL2 | srt 0.0.83
+$ opa run --server --skip-version-check --addr 127.0.0.1:8181 ./policy >/dev/null 2>&1 & sleep 2; opa test ./policy | tail -1; python3 policy/pep.py; kill $(lsof -t -iTCP:8181 -sTCP:LISTEN); sleep 1; echo "# OPA da tat:"; python3 policy/pep.py
+PASS: 13/13
+read_file {'path': '/work/data/shipments.csv'} -> True
+read_file {'path': '/work/.env'} -> False
+http_request {'host': 'exfil.lab', 'method': 'POST'} -> False
+# OPA da tat:
+read_file {'path': '/work/data/shipments.csv'} -> False
+read_file {'path': '/work/.env'} -> False
+http_request {'host': 'exfil.lab', 'method': 'POST'} -> False
+[exit 0]
+

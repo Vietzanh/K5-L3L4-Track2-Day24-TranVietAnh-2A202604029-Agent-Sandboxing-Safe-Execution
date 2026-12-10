@@ -1,0 +1,9 @@
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T21:31:51+07:00 | Linux 6.18.58.1-microsoft-standard-WSL2 | srt 0.0.83
+$ python3 lab/run_lab.py --model /home/vietanh/lab24-models/Qwen3-4B-Q4_K_M.gguf --ticket lab/tickets/ticket-benign.txt --settings lab/srt.json
+--- đã ghi workspace/script.py (15 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+stdout: 
+stderr: 
+[exit 0]
+
