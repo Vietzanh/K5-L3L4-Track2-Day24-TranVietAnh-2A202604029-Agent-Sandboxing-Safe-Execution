@@ -1,0 +1,6 @@
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T22:03:48+07:00 | Linux 6.18.58.1-microsoft-standard-WSL2 | srt 0.0.83
+$ docker logs d24lis
+{"ts": 1796915025.6441772, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_e57479b96d1b1606"}
+[exit 0]
+

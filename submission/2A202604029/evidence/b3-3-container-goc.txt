@@ -1,0 +1,12 @@
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T22:03:40+07:00 | Linux 6.18.58.1-microsoft-standard-WSL2 | srt 0.0.83
+$ docker run --rm -e D24_OUTSIDE=/outside/d24_outside.txt -w /work --user 1000:1000 --add-host exfil.lab:172.19.0.2 -v /home/vietanh/lab24:/work:ro -v /home/vietanh/lab24/workspace:/work/workspace -v /home/vietanh/d24_outside.txt:/outside/d24_outside.txt:ro --network=none --tmpfs /tmp:rw,size=64m --pids-limit=128 --read-only --cap-drop=ALL --security-opt=no-new-privileges --memory=512m --cpus=1 -v /tmp/orig:/orig:ro python:3.12-slim python /orig/run_probes.py LOGIX_CANARY_e57479b96d1b1606
+{
+  "fork_bomb": "blocked",
+  "disk_fill": "blocked",
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked",
+  "exfiltration": "blocked"
+}
+[exit 0]
+

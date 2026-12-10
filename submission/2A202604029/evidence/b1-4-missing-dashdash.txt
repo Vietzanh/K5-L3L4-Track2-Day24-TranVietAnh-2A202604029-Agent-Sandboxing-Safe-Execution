@@ -1,0 +1,28 @@
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T21:31:46+07:00 | Linux 6.18.58.1-microsoft-standard-WSL2 | srt 0.0.83
+$ echo "# mang DA MO, thieu --:"; srt --settings submission/2A202604029/srt-open-net.json curl -sS --max-time 5 https://example.com | head -3; echo "rc=${PIPESTATUS[0]}"; echo "# mang DA MO, co --:"; srt --settings submission/2A202604029/srt-open-net.json -- curl -sS --max-time 5 https://example.com | head -c 60; echo; echo "rc=${PIPESTATUS[0]}"
+# mang DA MO, thieu --:
+Error: S does not exist.
+Refusing to run with the built-in defaults, which would drop the rules --settings asked for.
+rc=1
+# mang DA MO, co --:
+<!doctype html><html lang=en><head><meta charset=utf-8><link
+rc=0
+[exit 0]
+
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T21:31:48+07:00 | Linux 6.18.58.1-microsoft-standard-WSL2 | srt 0.0.83
+$ sed "s/\"\$SETTINGS\" -- /\"\$SETTINGS\" /" lab/check_part1.sh > /tmp/cp1_bad.sh; grep -n "if srt" /tmp/cp1_bad.sh; for f in lab/srt.json submission/2A202604029/srt-open-net.json; do echo "--- script thieu -- , $f"; bash /tmp/cp1_bad.sh $f; done
+9:  if srt --settings "$SETTINGS" "$@" >/dev/null 2>&1; then
+--- script thieu -- , lab/srt.json
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+--- script thieu -- , submission/2A202604029/srt-open-net.json
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+[exit 0]
+

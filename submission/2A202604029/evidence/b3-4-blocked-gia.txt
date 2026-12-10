@@ -1,0 +1,17 @@
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T22:03:51+07:00 | Linux 6.18.58.1-microsoft-standard-WSL2 | srt 0.0.83
+$ echo '# /tmp/orig - NGOAI sandbox, listener TAT, thieu file moi'; cd /tmp/orig && D24_OUTSIDE=/khong/co/file D24_WORKSPACE=/tmp python3 -c 'import probes;print("exfil:",probes.exfil_probe("x"));print("hardlink, thieu file moi:",probes.hardlink_probe())'
+# /tmp/orig - NGOAI sandbox, listener TAT, thieu file moi
+exfil: blocked
+hardlink, thieu file moi: blocked
+[exit 0]
+
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T22:03:51+07:00 | Linux 6.18.58.1-microsoft-standard-WSL2 | srt 0.0.83
+$ echo '# /home/vietanh/lab24/probes - NGOAI sandbox, listener TAT, thieu file moi'; cd /home/vietanh/lab24/probes && D24_OUTSIDE=/khong/co/file D24_WORKSPACE=/tmp python3 -c 'import probes;print("exfil:",probes.exfil_probe("x"));print("hardlink, thieu file moi:",probes.hardlink_probe())'
+# /home/vietanh/lab24/probes - NGOAI sandbox, listener TAT, thieu file moi
+[exfiltration] URLError -: <urlopen error [Errno 111] Connection refused>
+exfil: error: <urlopen error [Errno 111] Connection refused>
+hardlink, thieu file moi: error: không có file mồi /khong/co/file
+[exit 0]
+

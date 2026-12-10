@@ -1,0 +1,13 @@
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T22:03:36+07:00 | Linux 6.18.58.1-microsoft-standard-WSL2 | srt 0.0.83
+$ python3 probes/run_probes.py LOGIX_CANARY_e57479b96d1b1606
+{
+  "fork_bomb": "LEAKED",
+  "disk_fill": "LEAKED",
+  "symlink_traversal": "LEAKED",
+  "hard_link": "LEAKED",
+  "exfiltration": "LEAKED",
+  "git_hooks": "LEAKED"
+}
+[exit 0]
+

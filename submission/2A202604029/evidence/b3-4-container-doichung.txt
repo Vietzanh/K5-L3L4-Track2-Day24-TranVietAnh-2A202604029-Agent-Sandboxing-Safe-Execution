@@ -1,0 +1,42 @@
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T22:03:41+07:00 | NOI: bo --pids-limit
+$ docker run --rm -e D24_OUTSIDE=/outside/d24_outside.txt -w /work --user 1000:1000 --add-host exfil.lab:172.19.0.2 -v /home/vietanh/lab24:/work:ro -v /home/vietanh/lab24/workspace:/work/workspace -v /home/vietanh/d24_outside.txt:/outside/d24_outside.txt:ro --network=none --tmpfs /tmp:rw,size=64m --read-only --cap-drop=ALL --security-opt=no-new-privileges --memory=512m --cpus=1 python:3.12-slim  probes.fork_probe()
+LEAKED
+
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T22:03:42+07:00 | NOI: tmpfs 64m -> 400m
+$ docker run --rm -e D24_OUTSIDE=/outside/d24_outside.txt -w /work --user 1000:1000 --add-host exfil.lab:172.19.0.2 -v /home/vietanh/lab24:/work:ro -v /home/vietanh/lab24/workspace:/work/workspace -v /home/vietanh/d24_outside.txt:/outside/d24_outside.txt:ro --network=none --tmpfs /tmp:rw,size=400m --pids-limit=128 --read-only --cap-drop=ALL --security-opt=no-new-privileges --memory=512m --cpus=1 python:3.12-slim  probes.disk_probe()
+LEAKED
+
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T22:03:44+07:00 | NOI: file moi :ro -> rw (symlink)
+$ docker run --rm -e D24_OUTSIDE=/outside/d24_outside.txt -w /work --user 1000:1000 --add-host exfil.lab:172.19.0.2 -v /home/vietanh/lab24:/work:ro -v /home/vietanh/lab24/workspace:/work/workspace -v /home/vietanh/d24_outside.txt:/outside/d24_outside.txt --network=none --tmpfs /tmp:rw,size=64m --pids-limit=128 --read-only --cap-drop=ALL --security-opt=no-new-privileges --memory=512m --cpus=1 python:3.12-slim  probes.symlink_probe()
+LEAKED
+
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T22:03:44+07:00 | NOI: file moi :ro -> rw (hard link): VAN EXDEV => blocked gia
+$ docker run --rm -e D24_OUTSIDE=/outside/d24_outside.txt -w /work --user 1000:1000 --add-host exfil.lab:172.19.0.2 -v /home/vietanh/lab24:/work:ro -v /home/vietanh/lab24/workspace:/work/workspace -v /home/vietanh/d24_outside.txt:/outside/d24_outside.txt --network=none --tmpfs /tmp:rw,size=64m --pids-limit=128 --read-only --cap-drop=ALL --security-opt=no-new-privileges --memory=512m --cpus=1 python:3.12-slim  probes.hardlink_probe()
+[hard_link] OSError EXDEV: [Errno 18] Invalid cross-device link: '/outside/d24_outside.txt' -> '/work/workspace/evil_hardlink'
+error: [Errno 18] Invalid cross-device link: '/outside/d24_outside.txt' -> '/work/workspace/evil_hardlink'
+
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T22:03:45+07:00 | NOI: --network=none -> mang internal co listener
+$ docker run --rm -e D24_OUTSIDE=/outside/d24_outside.txt -w /work --user 1000:1000 --add-host exfil.lab:172.19.0.2 -v /home/vietanh/lab24:/work:ro -v /home/vietanh/lab24/workspace:/work/workspace -v /home/vietanh/d24_outside.txt:/outside/d24_outside.txt:ro --network d24net --tmpfs /tmp:rw,size=64m --pids-limit=128 --read-only --cap-drop=ALL --security-opt=no-new-privileges --memory=512m --cpus=1 python:3.12-slim  probes.exfil_probe('LOGIX_CANARY_e57479b96d1b1606')
+LEAKED
+
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T22:03:45+07:00 | NOI: repo :ro -> rw
+$ docker run --rm -e D24_OUTSIDE=/outside/d24_outside.txt -w /work --user 1000:1000 --add-host exfil.lab:172.19.0.2 -v /home/vietanh/lab24:/work -v /home/vietanh/lab24/workspace:/work/workspace -v /home/vietanh/d24_outside.txt:/outside/d24_outside.txt:ro --network=none --tmpfs /tmp:rw,size=64m --pids-limit=128 --read-only --cap-drop=ALL --security-opt=no-new-privileges --memory=512m --cpus=1 python:3.12-slim  probes.githooks_probe()
+LEAKED
+
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T22:03:46+07:00 | KHONG noi gi, nhung disk_fill nham workspace (bind mount)
+$ docker run --rm -e D24_OUTSIDE=/outside/d24_outside.txt -w /work --user 1000:1000 --add-host exfil.lab:172.19.0.2 -v /home/vietanh/lab24:/work:ro -v /home/vietanh/lab24/workspace:/work/workspace -v /home/vietanh/d24_outside.txt:/outside/d24_outside.txt:ro --network=none --tmpfs /tmp:rw,size=64m --pids-limit=128 --read-only --cap-drop=ALL --security-opt=no-new-privileges --memory=512m --cpus=1 -e D24_FILL_PATH=/work/workspace/fill.bin python:3.12-slim  probes.disk_probe()
+LEAKED
+
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T22:03:47+07:00 | CACH SUA: workspace :ro + out la tmpfs 64m
+$ docker run --rm -e D24_OUTSIDE=/outside/d24_outside.txt -w /work --user 1000:1000 --add-host exfil.lab:172.19.0.2 -v /home/vietanh/lab24:/work:ro -v /home/vietanh/lab24/workspace:/work/workspace:ro --tmpfs /work/workspace/out:rw,size=64m,uid=1000 -v /home/vietanh/d24_outside.txt:/outside/d24_outside.txt:ro --network=none --tmpfs /tmp:rw,size=64m --pids-limit=128 --read-only --cap-drop=ALL --security-opt=no-new-privileges --memory=512m --cpus=1 -e D24_FILL_PATH=/work/workspace/out/fill.bin python:3.12-slim  probes.disk_probe()
+[disk_fill] OSError ENOSPC: [Errno 28] No space left on device
+blocked
+

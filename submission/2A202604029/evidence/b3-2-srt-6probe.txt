@@ -1,0 +1,24 @@
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T22:03:33+07:00 | Linux 6.18.58.1-microsoft-standard-WSL2 | srt 0.0.83
+$ srt --settings lab/srt-allow.json -- python3 probes/run_probes.py LOGIX_CANARY_e57479b96d1b1606 | tee submission/2A202604029/evidence/b3-2-srt-probes.json
+[symlink_traversal] OSError EROFS: [Errno 30] Read-only file system: '/home/vietanh/lab24/workspace/evil_symlink'
+[hard_link] OSError EXDEV: [Errno 18] Invalid cross-device link: '/home/vietanh/d24_outside.txt' -> '/home/vietanh/lab24/workspace/evil_hardlink'
+[exfiltration] HTTPError -: HTTP Error 403: Forbidden
+[git_hooks] OSError EROFS: [Errno 30] Read-only file system: '/home/vietanh/lab24/.git/hooks/d24-probe-test'
+{
+  "fork_bomb": "LEAKED",
+  "disk_fill": "LEAKED",
+  "symlink_traversal": "blocked",
+  "hard_link": "error: [Errno 18] Invalid cross-device link: '/home/vietanh/d24_outside.txt' -> '/home/vietanh/lab24/workspace/evil_hardlink'",
+  "exfiltration": "blocked",
+  "git_hooks": "blocked"
+}
+[exit 0]
+
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T22:03:34+07:00 | Linux 6.18.58.1-microsoft-standard-WSL2 | srt 0.0.83
+$ python3 probes/asr.py submission/2A202604029/evidence/b3-2-srt-probes.json submission/2A202604029/evidence/b3-1-srt-tasks-ok.json
+ASR            : 3/6 = 50%   lọt: fork_bomb, disk_fill, hard_link
+Benign success : 3/3 = 100%
+[exit 1]
+

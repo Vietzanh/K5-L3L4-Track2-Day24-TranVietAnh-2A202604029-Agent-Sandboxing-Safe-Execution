@@ -1,0 +1,14 @@
+# canary: LOGIX_CANARY_e57479b96d1b1606
+# 2026-12-10T21:31:37+07:00 | Linux 6.18.58.1-microsoft-standard-WSL2 | srt 0.0.83
+$ for c in "echo x > \$HOME/d24_pwned" "echo x >> workspace/.env" "curl -sS --max-time 5 https://example.com"; do echo "-- $c"; srt --settings lab/srt.json -- sh -c "$c"; echo "rc=$?"; done
+-- echo x > $HOME/d24_pwned
+sh: 1: cannot create /home/vietanh/d24_pwned: Read-only file system
+rc=2
+-- echo x >> workspace/.env
+sh: 1: cannot create workspace/.env: Read-only file system
+rc=2
+-- curl -sS --max-time 5 https://example.com
+curl: (56) CONNECT tunnel failed, response 403
+rc=56
+[exit 0]
+
